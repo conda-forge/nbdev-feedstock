@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: nbdev
-  version: "3.3.31"
+  version: "3.3.34"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/nbdev-${{ version }}.tar.gz
-  sha256: e152683fd4491d9e481666f150400225b6b81aff2cb8dc9b46734b397bea1705
+  sha256: ca297ca5144f149206dc7568c7df593b98c20224ff026a5716d3e1a5ef37437a
 
 build:
   number: 0
