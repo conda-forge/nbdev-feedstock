@@ -18,6 +18,73 @@ build:
   script: ${{ PYTHON }} -m pip install . -vv
   python:
     entry_points:
+      - nbdev-create-config=nbdev.config:nbdev_create_config
+      - nbdev-update=nbdev.sync:nbdev_update
+      - nbdev-update-license=nbdev.cli:nbdev_update_license
+      - nbdev-export=nbdev.doclinks:nbdev_export
+      - nbdev-fix=nbdev.merge:nbdev_fix
+      - nbdev-merge=nbdev.merge:nbdev_merge
+      - nbdev-diff=nbdev.diff:nbdev_diff
+      - nbdev-diff-driver=nbdev.diff:nbdev_diff_driver
+      - nbdev-trust=nbdev.clean:nbdev_trust
+      - nbdev-clean=nbdev.clean:nbdev_clean
+      - nbdev-install-hooks=nbdev.clean:nbdev_install_hooks
+      - nbdev-filter=nbdev.cli:nbdev_filter
+      - nbdev-sidebar=nbdev.quarto:nbdev_sidebar
+      - nbdev-test=nbdev.test:nbdev_test
+      - nbdev-new=nbdev.cli:nbdev_new
+      - nbdev-migrate=nbdev.migrate:nbdev_migrate
+      - nbdev-migrate-config=nbdev.migrate:nbdev_migrate_config
+      - nbdev-install-quarto=nbdev.quarto:install_quarto
+      - nbdev-install=nbdev.quarto:install
+      - nbdev-docs=nbdev.quarto:nbdev_docs
+      - nbdev-preview=nbdev.quarto:nbdev_preview
+      - nbdev-prepare=nbdev.quarto:prepare
+      - nbdev-readme=nbdev.quarto:nbdev_readme
+      - nbdev-contributing=nbdev.quarto:nbdev_contributing
+      - nbdev-release-gh=nbdev.release:release_gh
+      - nbdev-release-git=nbdev.release:release_git
+      - nbdev-changelog=nbdev.release:changelog
+      - nbdev-pypi=nbdev.release:release_pypi
+      - nbdev-conda=nbdev.release:release_conda
+      - nbdev-release-both=nbdev.release:release_both
+      - nbdev-bump-version=nbdev.release:nbdev_bump_version
+      - nbdev-requirements=nbdev.release:write_requirements
+      - nbdev-proc-nbs=nbdev.quarto:nbdev_proc_nbs
+      - nbdev-help=nbdev.cli:chelp
+      - nb-export=nbdev.cli:nb_export_cli
+      - watch-export=nbdev.cli:watch_export
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools >=77
+  run:
+    - python >=${{ python_min }}
+    - fastcore >=2.3.1
+    - astunparse
+    - ghapi >=2.0.2
+    - watchdog
+    - asttokens
+    - setuptools
+    - python-build
+    - fastgit >=0.0.7
+    - pyyaml
+    - pyskills >=0.0.37
+
+tests:
+  - python:
+      imports:
+        - nbdev
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - python ${{ python_min }}.*
+    script:
       - nbdev-create-config --help
       - nbdev-update --help
       - nbdev-update-license --help
@@ -54,67 +121,6 @@ build:
       - nbdevhelp --help
       - nb-export --help
       - watch-export --help
-
-requirements:
-  host:
-    - pip
-    - python ${{ python_min }}.*
-    - setuptools >=77
-  run:
-    - python >=${{ python_min }}
-    - fastcore >=2.3.1
-    - astunparse
-    - ghapi >=2.0.2
-    - watchdog
-    - asttokens
-    - setuptools
-    - python-build
-    - fastgit >=0.0.7
-    - pyyaml
-    - pyskills >=0.0.37
-
-tests:
-  - python:
-      imports:
-        - nbdev
-      pip_check: true
-      python_version:
-        - ${{ python_min }}.*
-        - "*"
-  - requirements:
-      run:
-        - python ${{ python_min }}.*
-    script:
-      - nbdev_create_config --help
-      - nbdev_update --help
-      - nbdev_update_license --help
-      - nbdev_export --help
-      - nbdev_fix --help
-      - nbdev_merge --help
-      - nbdev_trust --help
-      - nbdev_clean --help
-      - nbdev_install_hooks --help
-      - nbdev_filter --help
-      - nbdev_sidebar --help
-      - nbdev_test --help
-      - nbdev_new --help
-      - nbdev_migrate --help
-      - nbdev_install_quarto --help
-      - nbdev_install --help
-      - nbdev_docs --help
-      - nbdev_preview --help
-      - nbdev_prepare --help
-      - nbdev_readme --help
-      - nbdev_release_gh --help
-      - nbdev_release_git --help
-      - nbdev_changelog --help
-      - nbdev_pypi --help
-      - nbdev_conda --help
-      - nbdev_release_both --help
-      - nbdev_bump_version --help
-      - nbdev_requirements --help
-      - nbdev_proc_nbs --help
-      - nbdev_help --help
 
 about:
   summary: Create delightful software with Jupyter Notebooks
