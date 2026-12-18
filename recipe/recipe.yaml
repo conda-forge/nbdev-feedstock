@@ -35,7 +35,6 @@ build:
       - nbdev-new=nbdev.cli:nbdev_new
       - nbdev-migrate=nbdev.migrate:nbdev_migrate
       - nbdev-migrate-config=nbdev.migrate:nbdev_migrate_config
-      - nbdev-migrate-octavo=nbdev.docs:nbdev_migrate_octavo
       - nbdev-install-quarto=nbdev.quarto:install_quarto
       - nbdev-install=nbdev.quarto:install
       - nbdev-docs=nbdev.quarto:nbdev_docs
@@ -103,7 +102,6 @@ tests:
       - nbdev-new --help
       - nbdev-migrate --help
       - nbdev-migrate-config --help
-      - nbdev-migrate-octavo --help
       - nbdev-install-quarto --help
       - nbdev-install --help
       - nbdev-docs --help
