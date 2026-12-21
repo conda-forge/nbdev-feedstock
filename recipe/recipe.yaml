@@ -62,7 +62,7 @@ requirements:
     - setuptools >=77
   run:
     - python >=${{ python_min }}
-    - fastcore >=2.3.1
+    - fastcore >=2.3.3
     - astunparse
     - ghapi >=2.0.2
     - watchdog
@@ -71,7 +71,9 @@ requirements:
     - python-build
     - fastgit >=0.0.7
     - pyyaml
-    - pyskills >=0.0.37
+    # Still uses pyskills.llm, which was decrecated in 0.0.45
+    - pyskills >=0.0.41,<=0.0.44
+    - tomlkit >=0.13
 
 tests:
   - python:
