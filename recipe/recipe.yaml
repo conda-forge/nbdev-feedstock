@@ -71,7 +71,8 @@ requirements:
     - python-build
     - fastgit >=0.0.7
     - pyyaml
-    - pyskills >=0.0.41
+    # Still uses pyskills.llm, which was decrecated in 0.0.45
+    - pyskills >=0.0.41,<=0.0.44
     - tomlkit >=0.13
 
 tests:
